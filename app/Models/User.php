@@ -18,6 +18,11 @@ class User extends Authenticatable implements JWTSubject
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [
@@ -26,13 +31,11 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
-    // Nilai klaim "sub" di token: id user
     public function getJWTIdentifier(): mixed
     {
         return $this->getKey();
     }
 
-    // Klaim tambahan di payload token
     public function getJWTCustomClaims(): array
     {
         return [];
@@ -41,5 +44,10 @@ class User extends Authenticatable implements JWTSubject
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function isOperator(): bool
+    {
+        return $this->role === 'operator';
     }
 }
