@@ -29,3 +29,27 @@
 | `POST` | `/api/districts` | Tambah data kecamatan baru |
 | `PUT` / `PATCH` | `/api/districts/{district}` | Ubah data kecamatan |
 | `DELETE` | `/api/districts/{district}` | Hapus data kecamatan (soft delete) |
+
+## Tugas 3: JWT dan Hak Akses
+
+### Tabel Hak Akses Endpoint
+| Endpoint | Tanpa Token | `user` | `operator` | `admin` |
+| :--- | :---: | :---: | :---: | :---: |
+| `GET` semua endpoint `provinces`, `cities`, `districts` | `401` | `200` | `200` | `200` |
+| `POST`, `PUT`, `PATCH`, `DELETE /api/provinces` | `401` | `403` | `403` | `✓` |
+| `POST`, `PUT`, `PATCH`, `DELETE /api/cities` dan `/api/districts` | `401` | `403` | `✓` | `✓` |
+| `POST /api/cities/{id}/restore` dan `/api/districts/{id}/restore` | `401` | `403` | `403` | `✓` |
+
+### Contoh Respons Restore Berhasil (`200 OK`)
+`POST /api/cities/5/restore` (token `admin`):
+```json
+{
+    "data": {
+        "id": 5,
+        "province_id": 2,
+        "code": "99.99",
+        "name": "Kota Uji",
+        "created_at": "2026-12-20T04:00:00.000000Z",
+        "updated_at": "2026-12-20T04:05:00.000000Z"
+    }
+}
